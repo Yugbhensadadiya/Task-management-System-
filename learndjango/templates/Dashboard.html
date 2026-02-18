@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#0b1220;
+      color:#f8fafc;
+      min-height:100vh;
+      display:flex;
+    }
+
+    /* =========================
+       SIDEBAR
+    ========================= */
+    .sidebar{
+      width:260px;
+      background:#0f172a;
+      border-right:1px solid #1f2937;
+      padding:22px 16px;
+      position:sticky;
+      top:0;
+      height:100vh;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:20px;
+      font-weight:900;
+      padding:12px 10px;
+      border-radius:14px;
+      margin-bottom:20px;
+    }
+
+    .brand span{
+      font-size:22px;
+    }
+
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .nav a{
+      text-decoration:none;
+      color:#cbd5e1;
+      font-weight:800;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid transparent;
+      transition:0.2s;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .nav a:hover{
+      background:#111827;
+      border-color:#1f2937;
+      transform:translateY(-1px);
+    }
+
+    .nav a.active{
+      background:#111827;
+      border:1px solid #60a5fa;
+      color:#60a5fa;
+    }
+
+    .user-box{
+      margin-top:25px;
+      padding:14px;
+      background:#111827;
+      border:1px solid #1f2937;
+      border-radius:16px;
+    }
+
+    .user-box p{
+      color:#94a3b8;
+      font-size:13px;
+      margin-bottom:6px;
+    }
+
+    .user-box b{
+      font-size:15px;
+    }
+
+    .logout-btn{
+      width:100%;
+      margin-top:12px;
+      background:#ef4444;
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      color:white;
+      font-weight:900;
+      cursor:pointer;
+      transition:0.2s;
+    }
+    .logout-btn:hover{
+      background:#dc2626;
+      transform:scale(1.02);
+    }
+
+    /* =========================
+       MAIN CONTENT
+    ========================= */
+    .main{
+      flex:1;
+      padding:26px 26px;
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .header h2{
+      font-size:26px;
+      font-weight:900;
+    }
+
+    /* =========================
+       CREATE BOX
+    ========================= */
+    .create-box{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      background:#0f172a;
+      border:1px solid #1f2937;
+      padding:16px;
+      border-radius:18px;
+      margin-bottom:22px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.28);
+      max-width:1000px;
+    }
+
+    .create-box input{
+      flex:1;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid #374151;
+      background:#0b1220;
+      color:white;
+      outline:none;
+    }
+
+    .create-box input:focus{
+      border-color:#60a5fa;
+    }
+
+    .btn-blue{
+      padding:12px 16px;
+      border:none;
+      background:#2563eb;
+      border-radius:12px;
+      font-weight:900;
+      cursor:pointer;
+      color:white;
+      transition:0.2s;
+      white-space:nowrap;
+    }
+    .btn-blue:hover{
+      background:#1d4ed8;
+      transform:scale(1.03);
+    }
+
+    /* =========================
+       TASK LIST
+    ========================= */
+    .section-title{
+      font-size:22px;
+      margin:15px 0 14px;
+      font-weight:900;
+    }
+
+    .task-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-width:1000px;
+    }
+
+    .task-item{
+      background:#0f172a;
+      border:1px solid #1f2937;
+      padding:16px;
+      border-radius:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 8px 18px rgba(0,0,0,0.18);
+    }
+    /* =========================
+   TASK ACTION BUTTONS
+========================= */
+
+.task-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* UPDATE BUTTON */
+.edit-btn{
+  background:#22c55e;          /* green */
+  padding:10px 12px;
+  border-radius:14px;
+  color:#022c22;
+  font-weight:900;
+  text-decoration:none;
+  transition:0.2s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.edit-btn:hover{
+  background:#16a34a;
+  transform:scale(1.05);
+}
+
+/* DELETE BUTTON already exists */
+.trash-btn{
+  background:#ef4444;
+  border:none;
+  padding:10px 12px;
+  border-radius:14px;
+  cursor:pointer;
+  color:white;
+  font-weight:900;
+  transition:0.2s;
+}
+
+.trash-btn:hover{
+  background:#dc2626;
+  transform:scale(1.05);
+}
+
+
+    .task-left{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-size:16px;
+      font-weight:700;
+    }
+
+    .task-left input{
+      width:18px;
+      height:18px;
+    }
+
+    .task-item.done span{
+      text-decoration:line-through;
+      color:#94a3b8;
+    }
+
+    .trash-btn{
+      background:#ef4444;
+      border:none;
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      color:white;
+      font-weight:900;
+      transition:0.2s;
+    }
+    .trash-btn:hover{
+      background:#dc2626;
+      transform:scale(1.05);
+    }
+    .empty-state{
+  background:#0f172a;
+  border:1px dashed #1f2937;
+  border-radius:18px;
+  padding:32px 20px;
+  text-align:center;
+  color:#94a3b8;
+  box-shadow:0 8px 18px rgba(0,0,0,0.2);
+  animation:fadeIn 0.3s ease-in-out;
+}
+
+.empty-icon{
+  font-size:38px;
+  display:block;
+  margin-bottom:10px;
+}
+
+.empty-text{
+  font-size:18px;
+  font-weight:900;
+  color:#e5e7eb;
+  margin-bottom:6px;
+}
+
+.empty-subtext{
+  font-size:14px;
+  color:#94a3b8;
+}
+    /* =========================
+       RESPONSIVE
+    ========================= */
+    @media (max-width: 850px){
+      .sidebar{
+        width:210px;
+      }
+    }
+
+    @media (max-width: 650px){
+      body{
+        flex-direction:column;
+      }
+      .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+      }
+    }
+    @keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(6px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- LEFT VERTICAL NAVBAR -->
+  <aside class="sidebar">
+    <div class="brand"><span>📝</span> Task Manager</div>
+
+    <div class="nav">
+      <a href="{% url 'dashboard' %}" class="active">🏠 Dashboard</a>
+      <a href="{% url 'home' %}">👤 Profile Home</a>
+
+      <!-- NEW: Add Task option in navbar -->
+      <a href="{% url 'task_create' %}">➕ Add Task</a>
+    </div>
+
+    <div class="user-box">
+      <p>Logged in as</p>
+      <b>{{ request.user.username }} </b>
+
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Logout</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <form method="get">
+      <div class="header">
+        <h2>Your Tasks ({{ tasks.count  }})</h2>
+      </div>
+      <form>
+        <div class="create-box">
+          <input type="text" placeholder="Search your task..." value="{{ request.GET.search }}" name="search">
+          <button class="btn-blue">Search task</button>
+        </div>
+    </form>
+    
+    
+    <div class="task-list">
+  {% for task in tasks %}
+    <div class="task-item">
+      <div class="task-left">
+        <input type="checkbox">
+        <span>{{ task.title }}</span>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="task-actions">
+
+        <!-- UPDATE -->
+        <a href="{% url 'task_update' task.id %}" class="edit-btn">✏️</a>
+
+        <!-- DELETE -->
+        <form method="post" action="{% url 'task_delete' task.id %}">
+          {% csrf_token %}
+          <button type="submit" class="trash-btn">🗑</button>
+        </form>
+
+      </div>
+    </div>
+    {% empty %}
+      {% if request.GET.search %}
+        <div class="empty-state">
+          <span class="empty-icon">🔍</span>
+          <p class="empty-text">No tasks found</p>
+          <p class="empty-subtext">
+            No results for "<b>{{ request.GET.search }}</b>"
+          </p>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <span class="empty-icon">🚫</span>
+          <p class="empty-text">No tasks yet</p>
+          <p class="empty-subtext">Start by adding a new task</p>
+        </div>
+      {% endif %}
+  {% endfor %}
+</div>
+
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#020617,#020617,#020617);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#f8fafc;
+    }
+
+    .login-card{
+      width:100%;
+      max-width:420px;
+      background:#0f172a;
+      border:1px solid #1f2937;
+      border-radius:22px;
+      padding:30px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.45);
+    }
+
+    .login-card h2{
+      font-size:28px;
+      font-weight:900;
+      margin-bottom:8px;
+      text-align:center;
+    }
+
+    .login-card p{
+      color:#94a3b8;
+      text-align:center;
+      margin-bottom:22px;
+      font-size:14px;
+    }
+
+    .form-group{
+      margin-bottom:14px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border-radius:14px;
+      border:1px solid #374151;
+      background:#020617;
+      color:white;
+      outline:none;
+      font-size:15px;
+    }
+
+    input:focus{
+      border-color:#60a5fa;
+      box-shadow:0 0 0 1px #60a5fa33;
+    }
+
+    .btn-login{
+      width:100%;
+      margin-top:10px;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:#2563eb;
+      color:white;
+      font-weight:900;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .btn-login:hover{
+      background:#1d4ed8;
+      transform:scale(1.02);
+    }
+
+    .extra{
+      margin-top:18px;
+      text-align:center;
+      font-size:14px;
+      color:#94a3b8;
+    }
+
+    .extra a{
+      color:#60a5fa;
+      font-weight:800;
+      text-decoration:none;
+    }
+
+    .extra a:hover{
+      text-decoration:underline;
+    }
+
+    .messages{
+      margin-top:15px;
+    }
+
+    .messages p{
+      background:#7f1d1d;
+      border:1px solid #ef4444;
+      color:#fecaca;
+      padding:10px;
+      border-radius:12px;
+      font-size:14px;
+      text-align:center;
+      margin-top:8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <h2>Welcome Back 👋</h2>
+    <p>Login to manage your tasks</p>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <input type="text" name="username" placeholder="Username" required>
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+
+      <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="extra">
+      Don’t have an account?
+      <a href="{% url 'signup' %}">Signup here</a>
+    </div>
+
+    <div class="messages">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  </div>
+
+</body>
+</html>
